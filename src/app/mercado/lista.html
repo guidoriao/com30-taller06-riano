@@ -1,0 +1,20 @@
+<h2>Mercado</h2>
+@if (listado.isLoading()) {
+  <p role="status">Cargando…</p>
+} @else if (listado.error(); as error) {
+  <p role="alert">{{ servicio.mensajeDe(error) }}</p>
+  <button (click)="listado.reload()">Reintentar</button>
+} @else if (!productos().length) {
+  <p>Sin productos para esta consulta.</p>
+} @else {
+  <p class="resumen">{{ productos().length }} productos · Reponer: {{ reponer() }}</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th></tr></thead>
+    <tbody>
+      @for (p of productos(); track p.id) {
+        <tr><td>{{ p.title }}</td><td>{{ p.price | number:'1.2-2' }}</td>
+          <td>{{ p.stock }} @if (p.stock < 10) { <span>Reponer</span> }</td></tr>
+      }
+    </tbody>
+  </table></div>
+}

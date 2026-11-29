@@ -14,7 +14,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
       <nav class="bg-white border-b shadow-sm">
         <div class="max-w-6xl mx-auto px-6 py-4">
-          <ul class="flex gap-6 list-none">
+          <ul class="flex flex-wrap gap-6 list-none">
             <li>
               <a
                 routerLink="/requisiciones"
@@ -48,6 +48,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
                 >Parcial 2</a
               >
             </li>
+            <li><a routerLink="/mercado" routerLinkActive="text-indigo-600 font-semibold">Mercado</a></li>
           </ul>
         </div>
       </nav>

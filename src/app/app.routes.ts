@@ -34,5 +34,6 @@ export const routes: Routes = [
   },
 { path: 'parcial2', component: Parcial2Component, title: 'Parcial 2' },
   { path: 'parcial2/detalle/:codigo', component: DetalleParcial2Component, title: 'Detalle Parcial 2' },
+  { path: 'mercado', loadChildren: () => import('./mercado/mercado.routes').then(m => m.rutasMercado) },
   { path: '**', component: NoEncontradaComponent, title: 'Página no encontrada' }
 ];
