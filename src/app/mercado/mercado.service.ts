@@ -1,16 +1,28 @@
-import { HttpErrorResponse, httpResource } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Listado } from './producto';
+import { HttpClient, HttpErrorResponse, HttpParams, httpResource } from '@angular/common/http';
+import { Injectable, inject, Signal } from '@angular/core';
+import { catchError, throwError } from 'rxjs';
+import { Listado, Producto } from './producto';
 
 const PRODUCTOS = 'https://dummyjson.com/products';
 
 @Injectable({ providedIn: 'root' })
 export class MercadoService {
-  listar() {
-    return httpResource<Listado>(() => ({
-      url: PRODUCTOS + '/category/groceries',
-      params: { limit: 0, select: 'title,price,stock' }
-    }));
+  private readonly http = inject(HttpClient);
+
+  porId(id: string) {
+    return this.http.get<Producto>(PRODUCTOS + '/' + encodeURIComponent(id)).pipe(
+      catchError(error => throwError(() => new Error(this.mensajeDe(error))))
+    );
+  }
+
+  listar(consulta: Signal<string>, orden: Signal<boolean>) {
+    return httpResource<Listado>(() => {
+      const q = consulta();
+      let params = new HttpParams().set('limit', orden() && !q ? 3 : 0);
+      if (orden()) params = params.set('sortBy', 'price').set('order', 'desc');
+      if (q) return { url: PRODUCTOS + '/search', params: params.set('q', q) };
+      return { url: PRODUCTOS + '/category/groceries', params: params.set('select', 'title,price,stock') };
+    });
   }
 
   mensajeDe(error: unknown): string {

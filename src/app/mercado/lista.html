@@ -1,4 +1,9 @@
 <h2>Mercado</h2>
+<form (submit)="$event.preventDefault(); consulta.set(busqueda.value.trim()); orden.set(modo.value === 'desc')">
+  <label>Buscar producto<input #busqueda type="search"></label>
+  <label>Orden<select #modo><option value="">Orden original</option><option value="desc">Los 3 más caros</option></select></label>
+  <button>Consultar</button>
+</form>
 @if (listado.isLoading()) {
   <p role="status">Cargando…</p>
 } @else if (listado.error(); as error) {
@@ -12,7 +17,7 @@
     <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th></tr></thead>
     <tbody>
       @for (p of productos(); track p.id) {
-        <tr><td>{{ p.title }}</td><td>{{ p.price | number:'1.2-2' }}</td>
+        <tr><td><a [routerLink]="['/mercado', p.id]">{{ p.title }}</a></td><td>{{ p.price | number:'1.2-2' }}</td>
           <td>{{ p.stock }} @if (p.stock < 10) { <span>Reponer</span> }</td></tr>
       }
     </tbody>
