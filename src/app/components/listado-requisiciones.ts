@@ -1,13 +1,13 @@
 import { Component, inject, input, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { RequisicionService } from '../services/requisicion.service';
 import { Requisicion } from '../models/requisicion.model';
 
 @Component({
   standalone: true,
   selector: 'app-listado-requisiciones',
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink],
   template: `
     <div class="bg-white p-6 rounded shadow border border-gray-200">
       <div class="flex justify-between items-center mb-6">

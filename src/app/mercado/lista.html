@@ -4,6 +4,26 @@
   <label>Orden<select #modo><option value="">Orden original</option><option value="desc">Los 3 más caros</option></select></label>
   <button>Consultar</button>
 </form>
+<details>
+  <summary>Agregar producto</summary>
+  <form #alta (submit)="$event.preventDefault(); ejecutar(servicio.crear({title: nombre.value.trim(), price: precio.valueAsNumber, stock: stock.valueAsNumber}), 'Producto creado', alta)">
+    <label>Nombre<input #nombre required pattern=".*\S.*"></label>
+    <label>Precio<input #precio required type="number" min="0" step="0.01"></label>
+    <label>Stock<input #stock required type="number" min="0" step="1"></label>
+    <button [disabled]="ocupado()">Crear</button>
+  </form>
+</details>
+@if (edicion(); as p) {
+  <h3>Editar {{ p.title }}</h3>
+  <form (submit)="$event.preventDefault(); ejecutar(servicio.cambiar(p.id, {price: importe.valueAsNumber, stock: unidades.valueAsNumber}), 'Producto actualizado')">
+    <label>Nuevo precio<input #importe required type="number" min="0" step="0.01" [value]="p.price"></label>
+    <label>Nuevo stock<input #unidades required type="number" min="0" step="1" [value]="p.stock"></label>
+    <button [disabled]="ocupado()">Guardar</button>
+    <button type="button" (click)="edicion.set(null)">Cancelar</button>
+  </form>
+}
+<p role="status">{{ aviso() }}</p>
+@if (fallo()) { <p role="alert">{{ fallo() }}</p> }
 @if (listado.isLoading()) {
   <p role="status">Cargando…</p>
 } @else if (listado.error(); as error) {
@@ -14,11 +34,12 @@
 } @else {
   <p class="resumen">{{ productos().length }} productos · Reponer: {{ reponer() }}</p>
   <div class="tabla"><table>
-    <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th></tr></thead>
+    <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead>
     <tbody>
       @for (p of productos(); track p.id) {
         <tr><td><a [routerLink]="['/mercado', p.id]">{{ p.title }}</a></td><td>{{ p.price | number:'1.2-2' }}</td>
-          <td>{{ p.stock }} @if (p.stock < 10) { <span>Reponer</span> }</td></tr>
+          <td>{{ p.stock }} @if (p.stock < 10) { <span>Reponer</span> }</td><td><button [disabled]="ocupado()" (click)="edicion.set(p)">Editar</button>
+            <button [disabled]="ocupado()" (click)="ejecutar(servicio.eliminar(p.id), 'Producto eliminado')">Eliminar</button></td></tr>
       }
     </tbody>
   </table></div>
