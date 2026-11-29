@@ -14,7 +14,6 @@ import { RequisicionService } from '../services/requisicion.service';
     <div class="p-6 max-w-4xl mx-auto space-y-6">
       <h2 class="text-2xl font-bold">Parcial 2 · Solicitud y Búsqueda Reactiva (d = 0)</h2>
 
-      <!-- FORMULARIO R1 -->
       <form [formGroup]="form" (ngSubmit)="enviar()" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-6 rounded shadow">
         <div>
           <label class="block font-semibold mb-1">Código (Ej. AB123)</label>
@@ -69,7 +68,6 @@ import { RequisicionService } from '../services/requisicion.service';
         </div>
       </form>
 
-      <!-- BÚSQUEDA REACTIVA R2 -->
       <div class="bg-white p-6 rounded shadow space-y-4">
         <h3 class="text-lg font-bold">Búsqueda Reactiva en el Listado</h3>
         <div>
@@ -82,7 +80,6 @@ import { RequisicionService } from '../services/requisicion.service';
           <span>Emisiones: <strong>{{ emisiones() }}</strong></span>
         </div>
 
-        <!-- Listado filtrado -->
         <div class="border-t pt-3">
           <p class="text-sm text-slate-500 mb-2">Registros coincidentes ({{ registrosFiltrados().length }}):</p>
           <ul class="divide-y">

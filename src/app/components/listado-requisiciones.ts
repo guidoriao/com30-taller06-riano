@@ -24,7 +24,6 @@ import { Requisicion } from '../models/requisicion.model';
         >
       </div>
 
-      <!-- Filtros por estado con routerLink y queryParams -->
       <div class="flex flex-wrap gap-2 mb-6">
         <a
           routerLink="."
@@ -170,7 +169,6 @@ import { Requisicion } from '../models/requisicion.model';
 export class ListadoRequisicionesComponent {
   requisicionService = inject(RequisicionService);
 
-  // input de consulta ?estado=...
   estado = input<string>('Todos');
 
   requisiciones = this.requisicionService.requisiciones;
